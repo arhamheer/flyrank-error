@@ -4,12 +4,7 @@ test.describe("Primary chat flow", () => {
   test("user can type a message and see a response", async ({ page }) => {
     // Mock the chat API so we never hit the real Groq endpoint
     await page.route("**/api/chat", async (route) => {
-      const response = await route.fetch();
-      if (response.status() !== 200) {
-        await route.fulfill({ status: 200, body: "Mocked response from Playwright." });
-        return;
-      }
-      await route.continue();
+      await route.fulfill({ status: 200, body: "Mocked response from Playwright." });
     });
 
     await page.goto("/");
