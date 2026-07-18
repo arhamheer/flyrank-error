@@ -62,7 +62,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const result = streamText({
+    const result = await streamText({
       model: groq(process.env.GROQ_MODEL || "llama-3.3-70b-versatile"),
       messages,
     });
